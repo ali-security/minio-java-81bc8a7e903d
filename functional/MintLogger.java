@@ -17,6 +17,7 @@
 
 import com.fasterxml.jackson.annotation.JsonAutoDetect;
 import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonInclude.Include;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.core.JsonProcessingException;
@@ -74,7 +75,8 @@ public class MintLogger {
 
     try {
       return new ObjectMapper()
-          .setSerializationInclusion(Include.NON_NULL)
+          .setDefaultPropertyInclusion(
+              JsonInclude.Value.construct(Include.NON_NULL, Include.NON_NULL))
           .writeValueAsString(this);
     } catch (JsonProcessingException e) {
       e.printStackTrace();
